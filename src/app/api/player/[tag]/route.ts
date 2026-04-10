@@ -31,7 +31,7 @@ export async function GET(request: Request, context: { params: Promise<{ tag: st
 
   try {
     const response = await axios.get(
-      `https://cocproxy.royaleapi.dev/v1/players/${formattedTag}`,
+      `https://api.clashofclans.com/v1/players/${formattedTag}`,
       {
         headers: {
           Authorization: `Bearer ${CLASH_API_TOKEN}`,
@@ -98,10 +98,11 @@ export async function GET(request: Request, context: { params: Promise<{ tag: st
   } catch (error: any) {
     console.error("API Error:", error.response?.data || error.message);
     const status = error.response?.status || 500;
+    const fullTrace = error.response?.data || error.message || String(error);
     const message = error.response?.data?.reason === "notFound" 
       ? "Player not found" 
       : (error.response?.data?.message || "Failed to fetch player data");
       
-    return NextResponse.json({ error: message, details: error.response?.data }, { status });
+    return NextResponse.json({ error: message, details: fullTrace }, { status });
   }
 }
