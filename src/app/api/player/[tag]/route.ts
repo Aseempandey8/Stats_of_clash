@@ -30,7 +30,7 @@ export async function GET(request: Request, context: { params: Promise<{ tag: st
   }
 
   try {
-    const response = await axios.get(
+    const res = await fetch(
       `https://api.clashofclans.com/v1/players/${formattedTag}`,
       {
         headers: {
@@ -40,7 +40,17 @@ export async function GET(request: Request, context: { params: Promise<{ tag: st
       }
     );
 
-    const data = response.data;
+    const data = await res.json();
+    
+    if (!res.ok) {
+      const status = res.status || 500;
+      const fullTrace = data || "No response data available";
+      const message = data?.reason === "notFound" 
+        ? "Player not found" 
+        : (data?.message || "Failed to fetch player data from API");
+        
+      return NextResponse.json({ error: message, details: fullTrace }, { status });
+    }
 
     // Process the player's heroes and extract equipment
     const heroes = data.heroes?.filter((hero: any) => hero.village === "home") || [];
