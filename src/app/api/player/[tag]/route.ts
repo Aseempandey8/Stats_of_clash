@@ -31,7 +31,7 @@ export async function GET(request: Request, context: { params: Promise<{ tag: st
 
   try {
     const response = await axios.get(
-      `https://api.clashofclans.com/v1/players/${formattedTag}`,
+      `https://cocproxy.royaleapi.dev/v1/players/${formattedTag}`,
       {
         headers: {
           Authorization: `Bearer ${CLASH_API_TOKEN}`,
